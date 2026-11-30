@@ -1,0 +1,9 @@
+/.angular/
+/dist/
+/node_modules/
+/coverage/
+/.idea/
+/.vscode/
+evidencias/capturas/fallo-*.png
+*.log
+.env

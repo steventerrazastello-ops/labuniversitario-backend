@@ -1,0 +1,93 @@
+<main class="content">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow dark">Reserva conectada</p>
+      <h1>Nueva reserva de laboratorio</h1>
+      <p>La disponibilidad y el registro se validan directamente en el backend.</p>
+    </div>
+    <a class="btn btn-secondary" routerLink="/panel">Volver al panel</a>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error" role="alert"><strong>No se pudo completar la operación</strong><span>{{ error() }}</span></div>
+  }
+  @if (success()) {
+    <div class="alert alert-success" role="status"><strong>Reserva registrada</strong><span>{{ success() }}</span></div>
+  }
+
+  <section class="two-column-layout">
+    <article class="card">
+      <div class="card-body">
+        <div class="callout"><strong>Disponibilidad en tiempo real</strong><span>Antes de enviar podés consultar capacidad, horario y superposiciones en la API.</span></div>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <h2 class="section-title">1 Espacio y horario</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="laboratorio">Laboratorio</label>
+              <select id="laboratorio" formControlName="laboratorioId">
+                <option [ngValue]="0">Seleccionar laboratorio</option>
+                @for (laboratory of state.laboratories(); track laboratory.id) {
+                  <option [ngValue]="laboratory.id">{{ laboratory.codigo }} · {{ laboratory.nombre }}</option>
+                }
+              </select>
+            </div>
+            <div class="field"><label for="fecha">Fecha</label><input id="fecha" type="date" formControlName="fecha" /></div>
+          </div>
+
+          <div class="form-row three">
+            <div class="field"><label for="inicio">Hora de inicio</label><input id="inicio" type="time" formControlName="horaInicio" /></div>
+            <div class="field"><label for="fin">Hora de fin</label><input id="fin" type="time" formControlName="horaFin" /></div>
+            <div class="field"><label for="participantes">Participantes</label><input id="participantes" type="number" formControlName="participantes" min="1" max="200" /></div>
+          </div>
+
+          <h2 class="section-title">2 Actividad académica</h2>
+          <div class="field">
+            <label for="actividad">Curso o actividad</label>
+            <textarea id="actividad" formControlName="actividad" maxlength="240"></textarea>
+            <small>Máximo 240 caracteres.</small>
+          </div>
+
+          @if (form.touched && form.invalid) {
+            <div class="inline-error">Completá los campos obligatorios con valores válidos.</div>
+          }
+
+          <div class="form-actions">
+            <button class="btn btn-secondary" type="button" (click)="checkAvailability()" [disabled]="checking()">
+              {{ checking() ? 'Consultando…' : 'Verificar disponibilidad' }}
+            </button>
+            <button class="btn btn-primary" type="submit" [disabled]="submitting()">
+              {{ submitting() ? 'Enviando…' : 'Enviar solicitud' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </article>
+
+    <aside>
+      <article class="card">
+        <header class="card-header"><div><h3>Resumen</h3><p>Datos que recibirá la API REST</p></div></header>
+        <div class="card-body">
+          <dl class="summary-list">
+            <div class="summary-item"><dt>Laboratorio</dt><dd>{{ selectedLaboratory()?.nombre ?? 'Sin seleccionar' }}</dd></div>
+            <div class="summary-item"><dt>Fecha</dt><dd>{{ form.controls.fecha.value }}</dd></div>
+            <div class="summary-item"><dt>Horario</dt><dd>{{ form.controls.horaInicio.value }} - {{ form.controls.horaFin.value }}</dd></div>
+            <div class="summary-item"><dt>Participantes</dt><dd>{{ form.controls.participantes.value }}</dd></div>
+            <div class="summary-item"><dt>Estado inicial</dt><dd><span class="badge badge-warning">PENDIENTE</span></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      @if (availability(); as result) {
+        <article class="card top-gap">
+          <header class="card-header"><div><h3>Resultado del backend</h3><p>GET /laboratorios/{{ result.laboratorioId }}/disponibilidad</p></div></header>
+          <div class="card-body">
+            <div class="availability-result" [class.available]="result.disponible">
+              <strong>{{ result.disponible ? 'Horario disponible' : 'Horario no disponible' }}</strong>
+              @for (reason of result.motivos; track reason) { <span>{{ reason }}</span> }
+            </div>
+          </div>
+        </article>
+      }
+    </aside>
+  </section>
+</main>

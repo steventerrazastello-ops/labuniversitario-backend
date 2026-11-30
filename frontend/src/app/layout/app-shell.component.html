@@ -1,0 +1,40 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/panel">
+      <span class="brand-mark" aria-hidden="true">LU</span>
+      <span class="brand-copy"><strong>LabUniversitario</strong><span>Gestión de laboratorios</span></span>
+    </a>
+
+    <p class="nav-label">Gestión</p>
+    <nav class="side-nav" aria-label="Navegación principal">
+      <a routerLink="/panel" routerLinkActive="active"><span class="nav-icon">P</span>Panel principal</a>
+      <a routerLink="/reservas/nueva" routerLinkActive="active"><span class="nav-icon">R</span>Nueva reserva</a>
+      <a routerLink="/incidencias" routerLinkActive="active"><span class="nav-icon">I</span>Incidencias</a>
+    </nav>
+
+    <p class="nav-label">Sesión</p>
+    <nav class="side-nav">
+      <button class="nav-button" type="button" (click)="logout()"><span class="nav-icon">S</span>Cerrar sesión</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-mini">
+        <span class="avatar">{{ initials() }}</span>
+        <span><strong>{{ session()?.nombres }}</strong><span>{{ session()?.rol }}</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="topbar-title">
+        <strong>LabUniversitario</strong>
+        <span>Datos sincronizados con la API REST</span>
+      </div>
+      <span class="api-status" [class.disconnected]="connectionFailed()">
+        <span></span>{{ connectionFailed() ? 'Backend sin respuesta' : 'Backend conectado' }}
+      </span>
+    </header>
+    <router-outlet />
+  </div>
+</div>

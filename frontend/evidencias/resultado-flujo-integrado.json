@@ -1,0 +1,81 @@
+{
+  "executedAt": "2026-11-29T23:26:48.403Z",
+  "baseUrl": "http://localhost:4200",
+  "apiUrl": "http://localhost:8080/api/v1",
+  "status": "passed",
+  "steps": [
+    {
+      "step": "login-error",
+      "result": "ok",
+      "evidence": "Se mostró un mensaje comprensible ante HTTP 401."
+    },
+    {
+      "step": "dashboard",
+      "result": "ok",
+      "evidence": "Login JWT y catálogo real de tres laboratorios."
+    },
+    {
+      "step": "reservation",
+      "result": "ok",
+      "evidence": "Disponibilidad consultada y reserva creada de extremo a extremo."
+    },
+    {
+      "step": "incident",
+      "result": "ok",
+      "evidence": "Incidencia creada y añadida al listado real."
+    }
+  ],
+  "responses": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/laboratorios",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reservas/mias",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidencias/mias",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/laboratorios/1/disponibilidad",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reservas",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/laboratorios",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidencias/mias",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/incidencias",
+      "status": 201
+    }
+  ],
+  "secretsIncluded": false
+}

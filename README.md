@@ -1,6 +1,15 @@
-# Backend de LabUniversitario
+# LabUniversitario
 
-API REST para gestionar laboratorios, reservas e incidencias. Implementa autenticación JWT, autorización por roles, persistencia JPA, validaciones y errores uniformes.
+Proyecto integrado para gestionar laboratorios, reservas e incidencias. El backend implementa autenticación JWT, autorización por roles, persistencia JPA, validaciones y errores uniformes; la carpeta `frontend/` contiene la aplicación Angular que consume la API REST.
+
+## Estructura del repositorio
+
+| Ruta | Contenido |
+|---|---|
+| `src/`, `pom.xml` | Backend Java 21 y Spring Boot. |
+| `frontend/` | Frontend Angular, pruebas funcionales y capturas. |
+| `docs/` | Documentación y evidencias del backend. |
+| `postman/` | Colección y entorno para probar la API. |
 
 ## Inicio rápido
 
@@ -10,6 +19,16 @@ API REST para gestionar laboratorios, reservas e incidencias. Implementa autenti
 4. Consultar `http://localhost:8080/api/v1/laboratorios` con un token JWT.
 
 El perfil predeterminado es `local`: usa H2 en memoria y carga datos de demostración.
+
+Para ejecutar la interfaz en otra terminal:
+
+```powershell
+cd frontend
+pnpm install
+pnpm start
+```
+
+Luego, abrir `http://localhost:4200`.
 
 ## Usuarios locales
 

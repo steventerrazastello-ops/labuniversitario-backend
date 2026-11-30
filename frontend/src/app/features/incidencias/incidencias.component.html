@@ -1,0 +1,76 @@
+<main class="content">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow dark">Seguimiento conectado</p>
+      <h1>Incidencias de laboratorio</h1>
+      <p>Registrá una falla y consultá su estado directamente en la API.</p>
+    </div>
+    <button class="btn btn-secondary" type="button" (click)="reload()" [disabled]="loading()">Actualizar</button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error" role="alert"><strong>No se pudo completar la operación</strong><span>{{ error() }}</span></div>
+  }
+  @if (success()) {
+    <div class="alert alert-success" role="status"><strong>Reporte enviado</strong><span>{{ success() }}</span></div>
+  }
+
+  <section class="incident-layout">
+    <article class="card">
+      <div class="card-body">
+        <div class="incident-toolbar">
+          <input class="search-box" type="search" placeholder="Buscar por código, laboratorio o estado" aria-label="Buscar incidencias" (input)="updateSearch($event)" />
+          <span class="record-count">{{ filteredIncidents().length }} reportes</span>
+        </div>
+
+        <div class="incident-list">
+          @for (incident of filteredIncidents(); track incident.id) {
+            <article class="incident-item">
+              <span class="incident-code">{{ incident.codigo }}</span>
+              <div class="incident-info">
+                <h3>{{ incident.tipo }}</h3>
+                <p>{{ incident.descripcion }}</p>
+                <div class="incident-meta"><span>{{ incident.laboratorio }}</span><span>{{ incident.reportante }}</span><span>{{ incident.estado }}</span></div>
+              </div>
+              <div class="incident-status">
+                <span class="badge" [class.badge-danger]="incident.prioridad === 'ALTA' || incident.prioridad === 'CRITICA'" [class.badge-warning]="incident.prioridad === 'MEDIA'" [class.badge-info]="incident.prioridad === 'BAJA'">{{ incident.prioridad }}</span>
+                <time>{{ incident.creadoEn.slice(0, 16).replace('T', ' ') }}</time>
+              </div>
+            </article>
+          } @empty {
+            <div class="empty-state"><span>I</span><strong>No hay incidencias registradas</strong><p>Los nuevos reportes aparecerán aquí.</p></div>
+          }
+        </div>
+      </div>
+    </article>
+
+    <aside class="card">
+      <header class="card-header"><div><h3>Registrar incidencia</h3><p>POST /api/v1/incidencias</p></div></header>
+      <div class="card-body">
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="field">
+            <label for="inc-lab">Laboratorio</label>
+            <select id="inc-lab" formControlName="laboratorioId">
+              <option [ngValue]="0">Seleccionar</option>
+              @for (laboratory of state.laboratories(); track laboratory.id) {
+                <option [ngValue]="laboratory.id">{{ laboratory.codigo }} · {{ laboratory.nombre }}</option>
+              }
+            </select>
+          </div>
+          <div class="field"><label for="inc-tipo">Tipo</label><input id="inc-tipo" type="text" formControlName="tipo" maxlength="80" /></div>
+          <div class="field">
+            <label for="inc-prioridad">Prioridad</label>
+            <select id="inc-prioridad" formControlName="prioridad">
+              <option value="BAJA">Baja</option><option value="MEDIA">Media</option><option value="ALTA">Alta</option><option value="CRITICA">Crítica</option>
+            </select>
+          </div>
+          <div class="field"><label for="inc-descripcion">Descripción</label><textarea id="inc-descripcion" formControlName="descripcion" maxlength="1000"></textarea><small>Indicá qué ocurrió y cuándo se detectó.</small></div>
+          <label class="check-inline field"><input type="checkbox" formControlName="bloqueaUso" /> Bloquea el uso del laboratorio</label>
+          @if (form.touched && form.invalid) { <div class="inline-error">Completá todos los campos obligatorios.</div> }
+          <button class="btn btn-primary btn-block" type="submit" [disabled]="submitting()">{{ submitting() ? 'Registrando…' : 'Registrar incidencia' }}</button>
+        </form>
+        <div class="callout warning top-gap"><strong>Importante</strong><span>No intentes reparar equipos energizados. Informá al responsable del laboratorio.</span></div>
+      </div>
+    </aside>
+  </section>
+</main>

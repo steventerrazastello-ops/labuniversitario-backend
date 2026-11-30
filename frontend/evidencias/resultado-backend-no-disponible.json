@@ -1,0 +1,7 @@
+{
+  "executedAt": "2026-11-29T23:44:31.300Z",
+  "status": "passed",
+  "scenario": "backend-no-disponible",
+  "expected": "La interfaz conserva su estructura y ofrece un mensaje de error con acción Reintentar.",
+  "secretsIncluded": false
+}

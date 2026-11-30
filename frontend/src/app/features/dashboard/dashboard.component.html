@@ -1,0 +1,99 @@
+<main class="content">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow dark">Panel en tiempo real</p>
+      <h1>Buen día, {{ firstName() }}</h1>
+      <p>Revisá los laboratorios, tus reservas y las incidencias registradas.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" type="button" (click)="reload()" [disabled]="state.loading()">Actualizar</button>
+      <a class="btn btn-primary" routerLink="/reservas/nueva">+ Nueva reserva</a>
+    </div>
+  </div>
+
+  @if (state.error()) {
+    <div class="alert alert-error" role="alert">
+      <strong>No pudimos cargar el panel</strong>
+      <span>{{ state.error() }}</span>
+      <button class="text-button" type="button" (click)="reload()">Reintentar</button>
+    </div>
+  }
+
+  <section class="stats-grid" aria-label="Resumen de actividad">
+    <article class="stat-card">
+      <div class="stat-top"><span class="stat-label">Laboratorios operativos</span><span class="stat-icon">L</span></div>
+      <div class="stat-value">{{ state.laboratories().length }}</div>
+      <div class="stat-meta">Datos obtenidos desde /laboratorios</div>
+    </article>
+    <article class="stat-card">
+      <div class="stat-top"><span class="stat-label">Mis reservas activas</span><span class="stat-icon">R</span></div>
+      <div class="stat-value">{{ activeReservations().length }}</div>
+      <div class="stat-meta">Pendientes o aprobadas</div>
+    </article>
+    <article class="stat-card">
+      <div class="stat-top"><span class="stat-label">Incidencias abiertas</span><span class="stat-icon">!</span></div>
+      <div class="stat-value">{{ state.openIncidents().length }}</div>
+      <div class="stat-meta">Reportes que requieren seguimiento</div>
+    </article>
+    <article class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Conexión</span>
+        <span class="stat-icon" [class.ok]="!state.error()">{{ state.error() ? '!' : '✓' }}</span>
+      </div>
+      <div class="stat-value small">{{ state.error() ? 'Sin respuesta' : 'API REST' }}</div>
+      <div class="stat-meta">{{ state.error() ? 'Revisá el servicio backend' : 'Autenticación JWT activa' }}</div>
+    </article>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="card">
+      <header class="card-header">
+        <div><h2>Disponibilidad de laboratorios</h2><p>Catálogo activo proporcionado por el backend</p></div>
+        @if (state.loading()) { <span class="loading-label">Cargando…</span> }
+      </header>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Laboratorio</th><th>Capacidad</th><th>Estado</th><th></th></tr></thead>
+          <tbody>
+            @for (laboratory of state.laboratories(); track laboratory.id) {
+              <tr>
+                <td><strong>{{ laboratory.codigo }}</strong></td>
+                <td class="lab-name"><strong>{{ laboratory.nombre }}</strong><span>{{ laboratory.ubicacion }}</span></td>
+                <td>{{ laboratory.capacidad }} personas</td>
+                <td>
+                  <span class="badge" [class.badge-success]="laboratory.operativo" [class.badge-danger]="!laboratory.operativo">
+                    {{ laboratory.operativo ? 'Operativo' : 'No operativo' }}
+                  </span>
+                </td>
+                <td><a class="text-link" routerLink="/reservas/nueva" [queryParams]="{ laboratorio: laboratory.id }">Reservar</a></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="5" class="empty-cell">No hay laboratorios disponibles.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <aside class="card">
+      <header class="card-header"><div><h3>Mis próximas reservas</h3><p>Solicitudes del usuario autenticado</p></div></header>
+      <div class="card-body">
+        <div class="schedule-list">
+          @for (reservation of activeReservations().slice(0, 4); track reservation.id) {
+            <div class="schedule-item">
+              <time class="schedule-time">{{ reservation.horaInicio.slice(0, 5) }}</time>
+              <div class="schedule-detail">
+                <strong>{{ reservation.actividad }}</strong>
+                <span>{{ reservation.laboratorio }} · {{ reservation.fecha | date:'dd/MM/yyyy':'UTC' }}</span>
+                <span class="badge" [class.badge-warning]="reservation.estado === 'PENDIENTE'" [class.badge-success]="reservation.estado === 'APROBADA'">{{ reservation.estado }}</span>
+              </div>
+            </div>
+          } @empty {
+            <div class="empty-state"><span>R</span><strong>Aún no tenés reservas</strong><p>Creá una solicitud y aparecerá aquí.</p></div>
+          }
+        </div>
+        <a class="btn btn-secondary btn-block top-gap" routerLink="/reservas/nueva">Programar laboratorio</a>
+      </div>
+    </aside>
+  </section>
+</main>
