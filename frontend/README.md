@@ -4,10 +4,10 @@ Aplicación Angular que consume la API REST real de LabUniversitario. Incluye au
 
 ## Inicio rápido
 
-1. Desde la raíz del repositorio, iniciá el backend con `mvn spring-boot:run`.
-2. En otra terminal, entrá en `frontend` e instalá dependencias con `pnpm install`.
-3. Dentro de `frontend`, levantá Angular con `pnpm start`.
-4. Abrí `http://localhost:4200` e ingresá con `solicitante@lab.edu.pe` / `Clave123!`.
+1. Desde la raíz del repositorio, inicia el backend con `mvn spring-boot:run`.
+2. En otra terminal, ingresa a `frontend` e instala las dependencias con `pnpm install`.
+3. Dentro de `frontend`, inicia Angular con `pnpm start`.
+4. Abre `http://localhost:4200` e ingresa con `solicitante@lab.edu.pe` / `Clave123!`.
 
 La URL de desarrollo de la API está definida en `src/environments/environment.ts` como `http://localhost:8080/api/v1`.
 

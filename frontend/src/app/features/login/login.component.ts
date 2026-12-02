@@ -19,7 +19,7 @@ export class LoginComponent {
 
   readonly loading = signal(false);
   readonly error = signal<string | null>(
-    this.route.snapshot.queryParamMap.has('sessionExpired') ? 'La sesión venció. Ingresá nuevamente.' : null,
+    this.route.snapshot.queryParamMap.has('sessionExpired') ? 'La sesión venció. Ingresa nuevamente.' : null,
   );
 
   readonly form = this.formBuilder.nonNullable.group({

@@ -18,7 +18,7 @@
   <section class="two-column-layout">
     <article class="card">
       <div class="card-body">
-        <div class="callout"><strong>Disponibilidad en tiempo real</strong><span>Antes de enviar podés consultar capacidad, horario y superposiciones en la API.</span></div>
+        <div class="callout"><strong>Disponibilidad en tiempo real</strong><span>Antes de enviar puedes consultar la capacidad, el horario y las superposiciones en la API.</span></div>
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <h2 class="section-title">1 Espacio y horario</h2>
           <div class="form-row">
@@ -48,7 +48,7 @@
           </div>
 
           @if (form.touched && form.invalid) {
-            <div class="inline-error">Completá los campos obligatorios con valores válidos.</div>
+            <div class="inline-error">Completa los campos obligatorios con valores válidos.</div>
           }
 
           <div class="form-actions">

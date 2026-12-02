@@ -3,7 +3,7 @@
     <div>
       <p class="eyebrow dark">Seguimiento conectado</p>
       <h1>Incidencias de laboratorio</h1>
-      <p>Registrá una falla y consultá su estado directamente en la API.</p>
+      <p>Registra una falla y consulta su estado directamente en la API.</p>
     </div>
     <button class="btn btn-secondary" type="button" (click)="reload()" [disabled]="loading()">Actualizar</button>
   </div>
@@ -64,12 +64,12 @@
               <option value="BAJA">Baja</option><option value="MEDIA">Media</option><option value="ALTA">Alta</option><option value="CRITICA">Crítica</option>
             </select>
           </div>
-          <div class="field"><label for="inc-descripcion">Descripción</label><textarea id="inc-descripcion" formControlName="descripcion" maxlength="1000"></textarea><small>Indicá qué ocurrió y cuándo se detectó.</small></div>
+          <div class="field"><label for="inc-descripcion">Descripción</label><textarea id="inc-descripcion" formControlName="descripcion" maxlength="1000"></textarea><small>Indica qué ocurrió y cuándo se detectó.</small></div>
           <label class="check-inline field"><input type="checkbox" formControlName="bloqueaUso" /> Bloquea el uso del laboratorio</label>
-          @if (form.touched && form.invalid) { <div class="inline-error">Completá todos los campos obligatorios.</div> }
+          @if (form.touched && form.invalid) { <div class="inline-error">Completa todos los campos obligatorios.</div> }
           <button class="btn btn-primary btn-block" type="submit" [disabled]="submitting()">{{ submitting() ? 'Registrando…' : 'Registrar incidencia' }}</button>
         </form>
-        <div class="callout warning top-gap"><strong>Importante</strong><span>No intentes reparar equipos energizados. Informá al responsable del laboratorio.</span></div>
+        <div class="callout warning top-gap"><strong>Importante</strong><span>No intentes reparar equipos energizados. Informa al responsable del laboratorio.</span></div>
       </div>
     </aside>
   </section>

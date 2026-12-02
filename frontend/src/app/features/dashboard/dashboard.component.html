@@ -3,7 +3,7 @@
     <div>
       <p class="eyebrow dark">Panel en tiempo real</p>
       <h1>Buen día, {{ firstName() }}</h1>
-      <p>Revisá los laboratorios, tus reservas y las incidencias registradas.</p>
+      <p>Revisa los laboratorios, tus reservas y las incidencias registradas.</p>
     </div>
     <div class="page-actions">
       <button class="btn btn-secondary" type="button" (click)="reload()" [disabled]="state.loading()">Actualizar</button>
@@ -41,7 +41,7 @@
         <span class="stat-icon" [class.ok]="!state.error()">{{ state.error() ? '!' : '✓' }}</span>
       </div>
       <div class="stat-value small">{{ state.error() ? 'Sin respuesta' : 'API REST' }}</div>
-      <div class="stat-meta">{{ state.error() ? 'Revisá el servicio backend' : 'Autenticación JWT activa' }}</div>
+      <div class="stat-meta">{{ state.error() ? 'Revisa el servicio backend' : 'Autenticación JWT activa' }}</div>
     </article>
   </section>
 
@@ -89,7 +89,7 @@
               </div>
             </div>
           } @empty {
-            <div class="empty-state"><span>R</span><strong>Aún no tenés reservas</strong><p>Creá una solicitud y aparecerá aquí.</p></div>
+            <div class="empty-state"><span>R</span><strong>Aún no tienes reservas</strong><p>Crea una solicitud y aparecerá aquí.</p></div>
           }
         </div>
         <a class="btn btn-secondary btn-block top-gap" routerLink="/reservas/nueva">Programar laboratorio</a>
