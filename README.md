@@ -1,20 +1,32 @@
 # LabUniversitario
 
-Proyecto integrado para gestionar laboratorios, reservas e incidencias. El backend implementa autenticación JWT, autorización por roles, persistencia JPA, validaciones y errores uniformes; la carpeta `frontend/` contiene la aplicación Angular que consume la API REST.
+Sistema web distribuido para gestionar laboratorios, reservas e incidencias. El backend implementa autenticación JWT, autorización por roles, persistencia JPA, validaciones y errores uniformes; la carpeta `frontend/` contiene la aplicación Angular que consume la API REST.
+
+## Aplicación publicada
+
+- Sistema integrado: [https://labuniversitario-steven-upn.onrender.com](https://labuniversitario-steven-upn.onrender.com)
+- Repositorio: [https://github.com/steventerrazastello-ops/labuniversitario-backend](https://github.com/steventerrazastello-ops/labuniversitario-backend)
+- Usuario de demostración: `solicitante@lab.edu.pe`
+- Contraseña de demostración: `Clave123!`
+
+El plan gratuito de Render puede tardar alrededor de un minuto en iniciar después de un periodo de inactividad. Las credenciales publicadas corresponden únicamente a datos académicos ficticios.
 
 ## Estructura del repositorio
 
 | Ruta | Contenido |
 |---|---|
-| `src/`, `pom.xml` | Backend Java 21 y Spring Boot. |
+| `src/`, `pom.xml` | Backend Java 21 y Spring Boot ubicado en la raíz. |
 | `frontend/` | Frontend Angular, pruebas funcionales y capturas. |
 | `docs/` | Documentación y evidencias del backend. |
 | `postman/` | Colección y entorno para probar la API. |
+| `Dockerfile`, `render.yaml` | Compilación y despliegue integrado en Render. |
+
+El backend y el frontend están separados por responsabilidad: la raíz contiene el backend y `frontend/` contiene la aplicación Angular. En producción, el proceso Docker compila ambos y sirve Angular desde Spring Boot bajo un mismo origen HTTPS.
 
 ## Inicio rápido
 
-1. Usar **Java 21** y **Maven 3.10+**.
-2. Ejecutar `mvn spring-boot:run` desde esta carpeta.
+1. Instalar **Java 21** y **Maven 3.9+**.
+2. Ejecutar `mvn spring-boot:run` desde la raíz del repositorio.
 3. Importar en Postman los archivos de `postman/`.
 4. Consultar `http://localhost:8080/api/v1/laboratorios` con un token JWT.
 
@@ -54,6 +66,20 @@ Estas credenciales son exclusivamente académicas y no deben usarse en producci�
 
 Los controladores no exponen entidades JPA: toda comunicación se realiza mediante DTO.
 
+## Arquitectura de producción
+
+```text
+Navegador
+   │ HTTPS / JSON
+   ▼
+Angular 22 servido por Spring Boot
+   │ /api/v1
+   ▼
+Controller → Service → Repository JPA → PostgreSQL de Render
+```
+
+La publicación usa un único servicio Docker para reducir configuración de CORS y mantener sincronizadas la interfaz y la API. Render inyecta la conexión PostgreSQL y el secreto JWT mediante variables de entorno; las credenciales no se almacenan en Git.
+
 ## Persistencia
 
 ### Perfil local
@@ -80,6 +106,17 @@ mvn spring-boot:run
 
 En este entorno académico la evidencia se ejecutó con H2. No se afirma una conexión SQL Server que no haya sido verificada.
 
+### Perfil de producción
+
+El perfil `production` utiliza PostgreSQL administrado por Render. `ProductionDataSourceConfig` transforma `DATABASE_URL` en una configuración JDBC válida y JPA/Hibernate conserva la misma capa Repository usada en los perfiles local y SQL Server.
+
+Variables principales de producción:
+
+- `SPRING_PROFILES_ACTIVE=production`
+- `DATABASE_URL` — provista por Render PostgreSQL.
+- `JWT_SECRET` — generado y almacenado por Render.
+- `JWT_EXPIRATION_MINUTES` — duración del token.
+
 ## Pruebas
 
 ### Integración automatizada
@@ -102,6 +139,7 @@ Resultado verificado: **22 solicitudes y 22 aserciones, sin fallos**. El reporte
 ## Documentación
 
 - `docs/ENDPOINTS.md` — métodos, rutas, permisos, entradas y respuestas.
+- `docs/GUIA_SUSTENTACION_FINAL.md` — guion de 14 minutos alineado con la rúbrica final.
 - `postman/LabUniversitario.postman_collection.json` — colección ejecutable.
 - `docs/evidencias/` — resultados de pruebas.
 
