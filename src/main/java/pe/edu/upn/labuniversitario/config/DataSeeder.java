@@ -12,7 +12,7 @@ import pe.edu.upn.labuniversitario.repository.LaboratorioRepository;
 import pe.edu.upn.labuniversitario.repository.UsuarioRepository;
 
 @Configuration
-@Profile({"local", "test"})
+@Profile({"local", "test", "production"})
 public class DataSeeder {
 
     @Bean
